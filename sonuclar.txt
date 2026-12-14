@@ -1,0 +1,32 @@
+
+=== 1-2. Veri, örneklem ve fayda matrisi (slayt 8, 15-17) ===
+Bütün veri: 53424 kullanıcı × 10000 kitap, 5976479 puan (okuma 4.5 sn)
+Bütün matrisin dolu kısmı: %1.12  (boş: %98.88)
+Örneklem: rastgele 2000 kullanıcı × 9957 kitap, 222204 puan
+Örneklem matrisinin dolu kısmı: %1.12  (boş: %98.88)
+Eğitim: 177764 puan, test: 44440 puan (test modele gösterilmez)
+
+=== 3-4. Modeller (k = 30) ===
+Model                               RMSE     MAE   Süre (sn)
+Kullanıcı ortalaması (temel)       0.895   0.701         0.1
+Kullanıcı-kullanıcı CF             0.883   0.677         6.5
+Ürün-ürün CF                       0.858   0.652         7.6
+
+=== 5. Hipotez testi (slayt 50-51: ürün-ürün daha mı iyi?) ===
+3 karşılaştırma → Bonferroni eşiği: 0.05 / 3 = 0.0167
+Ürün-ürün CF vs Kullanıcı-kullanıcı CF: t = -11.00, p = 3.8e-28 → ANLAMLI fark (daha iyi: Ürün-ürün CF)
+Ürün-ürün CF vs Kullanıcı ortalaması (temel): t = -22.10, p = 3.5e-108 → ANLAMLI fark (daha iyi: Ürün-ürün CF)
+Kullanıcı-kullanıcı CF vs Kullanıcı ortalaması (temel): t = -5.38, p = 7.6e-08 → ANLAMLI fark (daha iyi: Kullanıcı-kullanıcı CF)
+
+=== 6. Kullanıcı 27 için öneriler (ürün-ürün CF, en az 50 kişinin puanladığı kitaplar) ===
+En sevdiği kitaplar: Into Thin Air: A Personal Account of the Mount Everest Disaster (Jon Krakauer); World War Z: An Oral History of the Zombie War (Max Brooks); Cat's Cradle (Kurt Vonnegut Jr.); Station Eleven (Emily St. John Mandel); The Passage (The Passage, #1) (Justin Cronin)
+  4.40 ★  Goodnight Moon (Margaret Wise Brown)
+  4.39 ★  The Brothers Karamazov (Fyodor Dostoyevsky)
+  4.37 ★  Don Quixote (Miguel de Cervantes Saavedra)
+  4.36 ★  Redwall (Redwall, #1) (Brian Jacques)
+  4.35 ★  Paradise Lost (John Milton)
+  4.35 ★  I Know Why the Caged Bird Sings (Maya Angelou)
+  4.35 ★  If You Give a Mouse a Cookie (Laura Joffe Numeroff)
+  4.34 ★  Ulysses (James Joyce)
+  4.33 ★  In the Garden of Beasts: Love, Terror, and an American Family in Hitler's Berlin (Erik Larson)
+  4.32 ★  Are You My Mother? (P.D. Eastman)
