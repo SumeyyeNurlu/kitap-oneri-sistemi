@@ -1,0 +1,98 @@
+Spark 4.3.0, yerel küme, 10 çekirdek
+
+=== 1. Okuma ve temizleme ===
+Ham satır: 5,976,479
+Eksik/bozuk değerli satır atıldı: 0
+1-5 aralığı dışında puan atıldı: 0
+Tekrarlı (aynı kişi + aynı kitap) birleştirildi: 0
+Temiz satır: 5,976,479   (11 sn)
+
+=== 2. Keşifsel analiz (slayt 8, 11-14) ===
+53,424 okur × 10,000 kitap, 5,976,479 puan, ortalama 3.92 yıldız
+Fayda matrisi: 534,240,000 hücre, dolu %1.12, boş %98.88
+Puan dağılımı: 1★ %2.1, 2★ %6.0, 3★ %22.9, 4★ %35.8, 5★ %33.2
+Okur başına puan: en az 19, ortanca 111, ortalama 112, en çok 200
+Kitap başına puan: en az 8, en çok 22,806
+Uzun kuyruk: en popüler %1 kitap puanların %17.1'ini, %10'u %53.2'ini, %50'si %86.8'ini alıyor
+En çok puanlanan 5 kitap:
+  22,806 puan, ort. 4.28  The Hunger Games (The Hunger Games, #1) (Suzanne Collins)
+  21,850 puan, ort. 4.35  Harry Potter and the Sorcerer's Stone (Harry Potter, #1) (J.K. Rowling)
+  19,088 puan, ort. 4.33  To Kill a Mockingbird (Harper Lee)
+  16,931 puan, ort. 3.21  Twilight (Twilight, #1) (Stephenie Meyer)
+  16,604 puan, ort. 3.77  The Great Gatsby (F. Scott Fitzgerald)
+
+=== 3. Modeller: bütün veri, %80 eğitim / %20 test (slayt 18) ===
+Eğitim: 4,779,792 puan, test: 1,196,687 puan
+ALS ayarı (eğitimin %10'u doğrulama, test kullanılmaz):
+  rank = 10  regParam = 0.05  doğrulama RMSE = 0.8238  (24 sn)
+  rank = 10  regParam = 0.1   doğrulama RMSE = 0.8217  (19 sn)
+  rank = 30  regParam = 0.05  doğrulama RMSE = 0.8365  (23 sn)
+  rank = 30  regParam = 0.1   doğrulama RMSE = 0.8183  (23 sn)
+Seçilen ALS eğitildi: 26 sn
+Model                             RMSE     MAE
+Genel ortalama                   0.990   0.774
+Okur ortalaması                  0.893   0.701
+Okur + kitap sapması             0.856   0.667
+ALS (rank=30, reg=0.1)           0.815   0.648
+
+=== 4. Aynı 2.000 kişilik örneklemde: ALS ve bizim ürün-ürün CF ===
+Ürün-ürün CF (düz Python)      RMSE 0.858  MAE 0.652  (7 sn)
+ALS (Spark, aynı ayarlar)       RMSE 0.890  MAE 0.701  (5 sn)
+Not: ALS'nin tahmin edemediği (eğitimde hiç görmediği kitap) 69 test puanı dışarıda kaldı.
+
+=== 5. Makine öğrenmesiyle türler: ALS kitap vektörleri + K-Means ===
+10,000 kitap, her biri 30 sayılık vektör
+Küme sayısı seçimi (siluet, kosinüs):
+  k = 8   siluet = 0.074
+  k = 10  siluet = 0.060
+  k = 12  siluet = 0.061
+  k = 15  siluet = 0.057
+  k = 20  siluet = 0.053
+Seçilen k = 8. Türü belli 9,634 kitapta saflık: model %29.0, rastgele kümeler %14.5
+Kümeler (boyut | en ayırt edici etiketler | en popüler kitaplar):
+  Küme  6 (1896 kitap) | fantasy
+        · The Hobbit (J.R.R. Tolkien)
+        · The Fellowship of the Ring (The Lord of the Rings, #1) (J.R.R. Tolkien)
+        · Gone Girl (Gillian Flynn)
+  Küme  1 (1665 kitap) | children-s-books, children-s, children
+        · To Kill a Mockingbird (Harper Lee)
+        · Pride and Prejudice (Jane Austen)
+        · The Lion, the Witch, and the Wardrobe (Chronicles of Narnia, #1) (C.S. Lewis)
+  Küme  5 (1304 kitap) | literature, classic, novels
+        · The Great Gatsby (F. Scott Fitzgerald)
+        · 1984 (George Orwell)
+        · The Catcher in the Rye (J.D. Salinger)
+  Küme  4 (1235 kitap) | thriller, suspense, mystery
+        · The Girl with the Dragon Tattoo (Millennium, #1) (Stieg Larsson)
+        · The Girl Who Played with Fire (Millennium, #2) (Stieg Larsson)
+        · The Girl Who Kicked the Hornet's Nest (Millennium, #3) (Stieg Larsson)
+  Küme  3 (1156 kitap) | chick-lit, thriller, contemporary
+        · Angels & Demons  (Robert Langdon, #1) (Dan Brown)
+        · The Da Vinci Code (Robert Langdon, #2) (Dan Brown)
+        · The Help (Kathryn Stockett)
+  Küme  2 (1037 kitap) | ya, adventure, young-adult
+        · The Hunger Games (The Hunger Games, #1) (Suzanne Collins)
+        · Harry Potter and the Sorcerer's Stone (Harry Potter, #1) (J.K. Rowling)
+        · Catching Fire (The Hunger Games, #2) (Suzanne Collins)
+  Küme  0 ( 984 kitap) | paranormal-romance, paranormal, romance
+        · Mockingjay (The Hunger Games, #3) (Suzanne Collins)
+        · Divergent (Divergent, #1) (Veronica Roth)
+        · Insurgent (Divergent, #2) (Veronica Roth)
+  Küme  7 ( 723 kitap) | new-adult, contemporary-romance, paranormal
+        · Twilight (Twilight, #1) (Stephenie Meyer)
+        · New Moon (Twilight, #2) (Stephenie Meyer)
+        · Eclipse (Twilight, #3) (Stephenie Meyer)
+
+=== 6. Örnek okur için ALS önerileri ===
+Okur 4'in 5 yıldız verdiği kitaplardan: Pride and Prejudice; Harry Potter and the Order of the Phoenix (Harry Potter, #5); Harry Potter and the Chamber of Secrets (Harry Potter, #2); Harry Potter and the Goblet of Fire (Harry Potter, #4); Harry Potter and the Deathly Hallows (Harry Potter, #7)
+ALS önerileri (okumadıkları arasından ilk 8):
+  4.57 ★  The Complete Calvin and Hobbes (Bill Watterson)
+  4.52 ★  The Hate U Give (Angie Thomas)
+  4.51 ★  Harry Potter Boxset (Harry Potter, #1-7) (J.K. Rowling)
+  4.50 ★  Just Mercy: A Story of Justice and Redemption (Bryan Stevenson)
+  4.50 ★  The Authoritative Calvin and Hobbes: A Calvin and Hobbes Treasury (Bill Watterson)
+  4.49 ★  Attack of the Deranged Mutant Killer Monster Snow Goons (Bill Watterson)
+  4.48 ★  Harry Potter Collection (Harry Potter, #1-6) (J.K. Rowling)
+  4.47 ★  The Days Are Just Packed: A Calvin and Hobbes Collection (Bill Watterson)
+
+Toplam süre: 2.9 dakika
